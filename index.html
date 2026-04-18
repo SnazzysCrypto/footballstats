@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tell the browser this page manages its own dark theme; disables auto-darkening. -->
+  <meta name="color-scheme" content="dark" />
+  <title>Football Stats</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Football Stats</h1>
+    <span class="version">Phase 1</span>
+  </header>
+
+  <!-- ── Game Setup Screen ──────────────────────────────────────────────────── -->
+  <main class="screen" id="screen-game-setup">
+
+    <!-- Game Metadata -->
+    <section class="card">
+      <h2>New Game</h2>
+      <form id="form-game-setup" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="game-my-team">My Team</label>
+            <input id="game-my-team" name="myTeam" type="text" placeholder="Eagles" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="game-opponent">Opponent</label>
+            <input id="game-opponent" name="opponent" type="text" placeholder="Falcons" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="game-date">Date</label>
+            <input id="game-date" name="date" type="date" />
+          </div>
+          <div class="field">
+            <label for="game-season">Season</label>
+            <input id="game-season" name="season" type="text" placeholder="2025" maxlength="9" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="game-location">Location</label>
+            <select id="game-location" name="location"></select>
+          </div>
+          <div class="field">
+            <label for="game-type">Game Type</label>
+            <select id="game-type" name="gameType"></select>
+          </div>
+          <div class="field">
+            <label for="game-quarter-length">Quarter Length</label>
+            <select id="game-quarter-length" name="quarterLength"></select>
+          </div>
+          <div class="field">
+            <label for="game-mode">Mode</label>
+            <select id="game-mode" name="mode"></select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn">Save Game</button>
+        </div>
+        <div id="save-game-msg"></div>
+      </form>
+    </section>
+
+    <!-- Roster -->
+    <section class="card">
+      <h2>Roster</h2>
+
+      <!-- Add player form -->
+      <form id="form-add-player" novalidate>
+        <div class="form-row">
+          <div class="field" style="max-width:70px">
+            <label for="player-number">#</label>
+            <input id="player-number" name="number" type="text" placeholder="22" maxlength="3" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="player-name">Name</label>
+            <input id="player-name" name="name" type="text" placeholder="First Last" autocomplete="off" />
+          </div>
+          <div class="field" style="max-width:110px">
+            <label for="player-position">Position</label>
+            <select id="player-position" name="position"></select>
+          </div>
+          <div class="field" style="max-width:120px">
+            <label for="player-unit">Unit</label>
+            <select id="player-unit" name="unit"></select>
+          </div>
+          <div class="field" style="justify-content:flex-end">
+            <label>&nbsp;</label>
+            <button type="submit" class="btn">Add Player</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Roster table renders here -->
+      <div id="roster-container" class="mt-2"></div>
+    </section>
+
+    <!-- Import / Export -->
+    <section class="card">
+      <h2>Data</h2>
+      <p style="font-size:0.88rem; color:var(--color-muted); margin-bottom:0.75rem;">
+        Export saves all games, players, drives, and plays to a JSON file.
+        Import replaces all current data with the contents of the file.
+      </p>
+      <div class="btn-row">
+        <button id="btn-export" class="btn btn-secondary">Export JSON</button>
+        <button id="btn-import" class="btn btn-secondary">Import JSON</button>
+        <input  id="import-file" type="file" accept=".json" />
+      </div>
+      <div id="import-msg"></div>
+    </section>
+
+  </main>
+
+  <!-- Scripts loaded in dependency order (no build step, no ES modules) -->
+  <script src="src/config.js"></script>
+  <script src="src/utils.js"></script>
+  <script src="src/model/game.js"></script>
+  <script src="src/model/player.js"></script>
+  <script src="src/model/drive.js"></script>
+  <script src="src/model/play.js"></script>
+  <script src="src/state/store.js"></script>
+  <script src="src/ui/roster.js"></script>
+  <script src="src/ui/gameSetup.js"></script>
+  <script src="src/seed.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
